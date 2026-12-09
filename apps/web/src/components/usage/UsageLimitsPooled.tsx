@@ -1,3 +1,4 @@
+import { ClaudeAccountSwitcher } from "../claudeAccounts/ClaudeAccountSwitcher";
 import {
   CHATGPT_USAGE_URL,
   collectHttpQuotaSources,
@@ -781,6 +782,11 @@ function PoolSection({
         {links.map((link) => (
           <ExternalUsageInfo key={`${link.driver}:${link.url}`} link={link} />
         ))}
+        {pool.driver === "claudeAgent" ? (
+          <div className="ml-auto">
+            <ClaudeAccountSwitcher />
+          </div>
+        ) : null}
       </div>
       {windows.map((window) => {
         const details =
