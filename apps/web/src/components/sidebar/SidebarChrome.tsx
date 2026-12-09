@@ -2,10 +2,11 @@ import {
   ArrowLeftIcon,
   ArrowRightIcon,
   ChartNoAxesColumnIcon,
-  SettingsIcon,
   GiftIcon,
+  LibraryIcon,
+  SettingsIcon,
 } from "lucide-react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { T, useGT } from "gt-react";
 import { memo } from "react";
 import { Link, useLocation, useNavigate, useRouter } from "@tanstack/react-router";
@@ -42,6 +43,7 @@ import {
   SidebarTrigger,
   useSidebarMobile,
 } from "../ui/sidebar";
+import { PromptLibraryDialog } from "../promptLibrary/PromptLibraryDialog";
 import { readPullRequestListPreferences } from "../pullRequest/pullRequestListPreferences";
 import { readIssueListPreferences } from "../issue/issueListPreferences";
 import { IssueGlyph } from "../issue/issuePresentation";
@@ -256,6 +258,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
   const pullRequestsSupported = usePullRequestsSupported();
   const issuesSupported = useIssuesSupported();
   const [hiddenEntries] = useHiddenNavigationEntries();
+  const [promptLibraryOpen, setPromptLibraryOpen] = useState(false);
   const closeMobileSidebar = () => {
     if (isMobile) {
       setOpenMobile(false);
@@ -345,6 +348,11 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
             />
           ) : null}
           <SidebarUtilityItem
+            icon={<LibraryIcon />}
+            label={gt`Prompt library`}
+            onClick={() => setPromptLibraryOpen(true)}
+          />
+          <SidebarUtilityItem
             icon={
               <>
                 <GiftIcon />
@@ -364,6 +372,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
       <SidebarThreadUndoNotice />
       <SidebarHostPressureWarning />
       <SidebarUpdatePill />
+      <PromptLibraryDialog open={promptLibraryOpen} onOpenChange={setPromptLibraryOpen} />
     </SidebarMenu>
   );
 });
