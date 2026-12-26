@@ -1,8 +1,8 @@
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import {
   defaultInstanceIdForDriver,
   ProviderDriverKind,
-  type EnvironmentId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/providerInstance";
 import { ChevronDownIcon, PlusIcon, XIcon } from "lucide-react";
 import { T, useGT } from "gt-react";
 import { useState } from "react";
